@@ -1,0 +1,11 @@
+<settings>
+    <setting propertyKey="@Properties.base_url" title="@Strings.BaseUrlTitle">
+        <settingConfig type="alphaNumeric"/>
+    </setting>
+    <setting propertyKey="@Properties.api_token" title="@Strings.TokenTitle">
+        <settingConfig type="alphaNumeric"/>
+    </setting>
+    <setting propertyKey="@Properties.child_id" title="@Strings.ChildIdTitle">
+        <settingConfig type="numeric" min="1" max="99"/>
+    </setting>
+</settings>

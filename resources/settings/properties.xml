@@ -1,0 +1,17 @@
+<!--
+    Property declarations + defaults (modern layout: lives in a resource file,
+    NOT in manifest.xml). Editable later from the Garmin Connect phone app,
+    under Connect IQ > Baby Buddy > Settings.
+    SECURITY: store builds MUST keep these default values EMPTY - the .iq is
+    publicly downloadable and decompilable, so any baked URL/token would be.
+    Configure per-installation in the Garmin Connect phone app after install.
+    (Local sim builds may temporarily bake values; never commit them.)
+-->
+<properties>
+    <!-- Base URL of your Baby Buddy instance. Must be https. NO trailing slash. -->
+    <property id="base_url" type="string"></property>
+    <!-- Per-user API token from Baby Buddy: User Settings page. -->
+    <property id="api_token" type="string"></property>
+    <!-- Child record id (the numeric "id" from GET /api/children/). -->
+    <property id="child_id" type="number">1</property>
+</properties>

@@ -1,0 +1,6 @@
+<strings>
+    <string id="AppName">Baby Buddy</string>
+    <string id="BaseUrlTitle">Baby Buddy URL</string>
+    <string id="TokenTitle">API Token</string>
+    <string id="ChildIdTitle">Child ID</string>
+</strings>

@@ -1,0 +1,29 @@
+# Connect IQ build artifacts
+bin/
+*.prg
+*.debug.xml
+
+# Developer keys are secrets — never commit
+devkey/*.pem
+
+# Editor
+.vscode/
+.idea/
+
+# Session/harness internals
+cache.db
+
+# OS
+.DS_Store
+
+# Personal Baby Buddy data exports (never commit)
+backups/
+
+# Developer keys/SECRETS (never commit)
+devkey/
+# Sim settings staging copies
+/*-settings.json
+# Local operational state
+STATE.local.md
+# Playwright working artifacts
+.playwright-mcp/
