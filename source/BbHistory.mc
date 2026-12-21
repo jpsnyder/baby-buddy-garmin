@@ -11,7 +11,7 @@ import Toybox.Lang;
 //!
 //! View-stack contract: open() pushes the "Loading..." wait (depth 2);
 //! finish() switchToView's the timeline over it; selecting a row
-//! switchToView's its detail screen over the list; back walks the chain
+//! pushView's its detail screen on top of the list; back walks the chain
 //! naturally (detail -> list -> main menu).
 //!
 //! Parsing uses only equals/substring/toNumber and the proven elapsedSafe
@@ -186,7 +186,7 @@ module BbHistory {
             BbFlow.showOutcome("History", lines);
             return;
         }
-        var n = mLabels.size() < 12 ? mLabels.size() : 12;
+        var n = mLabels.size() < $.Bb.MaxHistoryItems ? mLabels.size() : $.Bb.MaxHistoryItems;
         var labels = [];
         var details = [];
         var whens = [];
@@ -199,7 +199,7 @@ module BbHistory {
         }
         var menu = new WatchUi.Menu();
         menu.setTitle("History");
-        var syms = [:h0, :h1, :h2, :h3, :h4, :h5, :h6, :h7, :h8, :h9, :h10, :h11];
+        var syms = $.Bb.HistorySymbols;
         for (var i = 0; i < n; i += 1) {
             menu.addItem(labels[i], syms[i]);
         }
@@ -246,7 +246,7 @@ class KindResponse {
 }
 
 //! Timeline row select: shows the entry's detail screen on top of the
-//! timeline list (switchToView; back returns to the list).
+//! timeline list (pushView; back returns to the list).
 class HistorySelectHandler extends WatchUi.MenuInputDelegate {
     var mDetails;
     var mWhens;
@@ -258,13 +258,13 @@ class HistorySelectHandler extends WatchUi.MenuInputDelegate {
         mWords = words;
     }
     function onMenuItem(item) as Void {
-        var syms = [:h0, :h1, :h2, :h3, :h4, :h5, :h6, :h7, :h8, :h9, :h10, :h11];
+        var syms = $.Bb.HistorySymbols;
         for (var i = 0; i < syms.size() && i < mDetails.size(); i += 1) {
             if (syms[i] == item) {
                 var view = new ResultView(mWords[i],
                     [mWhens[i], mDetails[i]]);
                 view.setAutoPop(false);
-                WatchUi.switchToView(view, new ResultDelegate(view),
+                WatchUi.pushView(view, new ResultDelegate(view),
                     WatchUi.SLIDE_UP);
                 return;
             }

@@ -103,7 +103,7 @@ module BbMenus {
             labels as Array<String>) as Void {
         var menu = new WatchUi.Menu();
         menu.setTitle("Timers");
-        var syms = [:t0, :t1, :t2, :t3, :t4, :t5, :t6, :t7, :t8, :t9];
+        var syms = $.Bb.TimerSymbols;
         for (var i = 0; i < labels.size(); i += 1) {
             menu.addItem(labels[i], syms[i]);
         }
@@ -284,7 +284,7 @@ class TimersListCallback {
         var tids = [];
         var kinds = [];
         var shown = 0;
-        for (var i = 0; i < results.size() && shown < 10; i += 1) {
+        for (var i = 0; i < results.size() && shown < $.Bb.MaxTimerItems; i += 1) {
             var tmr = results[i] as Dictionary;
             var nm = tmr.get("name");
             var idx = BbMenus.timerKindFromName(nm);
@@ -322,7 +322,7 @@ class TimerSelectHandler extends WatchUi.MenuInputDelegate {
 
     function onMenuItem(item) as Void {
         System.println("[BB] timer select: " + item.toString());
-        var syms = [:t0, :t1, :t2, :t3, :t4, :t5, :t6, :t7, :t8, :t9];
+        var syms = $.Bb.TimerSymbols;
         for (var i = 0; i < syms.size() && i < mTids.size(); i += 1) {
             if (syms[i] == item) {
                 BbMenus.pushTimerSaveKind(mTids[i], mKinds[i]);
@@ -400,7 +400,7 @@ class FeedAmountForTimerHandler {
         mMethod = method;
     }
     function onSelectItem(id) as Void {
-        var amount = BbMenus.amountForId(id, false);
+        var amount = BbMenus.amountForId(id, true);
         BbFlow.saveFeedingTimerId(mTimerId, mType, mMethod, amount);
     }
 }
@@ -504,7 +504,7 @@ class FeedAmountNowHandler {
         mMethod = method;
     }
     function onSelectItem(id) as Void {
-        BbFlow.saveFeedingNow(mType, mMethod, BbMenus.amountForId(id, false));
+        BbFlow.saveFeedingNow(mType, mMethod, BbMenus.amountForId(id, true));
     }
 }
 

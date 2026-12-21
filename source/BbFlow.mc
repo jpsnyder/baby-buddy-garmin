@@ -7,7 +7,7 @@ import Toybox.Lang;
 //! async response callback.
 //!
 //! Timer bookkeeping keys: "bb_timer_<kind>" -> server timer id (Number).
-//! Kinds: "feeding", "sleep", "tummy".
+//! Kinds: "feeding", "sleep", "tummy", "pumping".
 //!
 //! NOTE on server enums: feeding type/method choices below mirror Baby
 //! Buddy's Django model defaults. Confirm them against YOUR instance with
@@ -37,6 +37,7 @@ module BbFlow {
     function kindLabel(kind as String) as String {
         if (kind.equals("sleep")) { return "Sleep"; }
         if (kind.equals("tummy")) { return "Tummy time"; }
+        if (kind.equals("pumping")) { return "Pumping"; }
         return "Feeding";
     }
 
@@ -155,7 +156,7 @@ module BbFlow {
     function fetchTimers() as Void {
         if (!configCheck("Timers")) { return; }
         var cb = new TimersListCallback();
-        BbApi.get("/api/timers/?limit=10", cb.method(:respond));
+        BbApi.get("/api/timers/?limit=5", cb.method(:respond));
     }
 
     //! Discard a running timer WITHOUT logging an entry (DELETE).
@@ -251,7 +252,7 @@ module BbFlow {
         }, cb.method(:respond));
     }
 
-    //! Start a server-side timer for kind ("feeding" | "sleep" | "tummy").
+    //! Start a server-side timer for kind ("feeding" | "sleep" | "tummy" | "pumping").
     function startTimer(kind as String) as Void {
         if (!configCheck(kindLabel(kind))) { return; }
         var cb = new TimerStartCallback(kind);
@@ -264,17 +265,6 @@ module BbFlow {
     // ------------------------------------------------------------------ //
     // Feeding
     // ------------------------------------------------------------------ //
-
-    function saveFeedingFromTimer(type as String, method as String, amount) as Void {
-        if (!configCheck("Feeding")) { return; }
-        var cb = new TimerSaveCallback("feeding");
-        BbApi.post("/api/feedings/", {
-            "timer" => runningTimer("feeding"),
-            "type" => type,
-            "method" => method,
-            "amount" => amount
-        }, cb.method(:respond));
-    }
 
     function saveFeedingInstant(type as String, method as String, seconds as Number, amount) as Void {
         if (!configCheck("Feeding")) { return; }
@@ -293,15 +283,6 @@ module BbFlow {
     // Sleep
     // ------------------------------------------------------------------ //
 
-    function saveSleepFromTimer(nap as Boolean) as Void {
-        if (!configCheck("Sleep")) { return; }
-        var cb = new TimerSaveCallback("sleep");
-        BbApi.post("/api/sleep/", {
-            "timer" => runningTimer("sleep"),
-            "nap" => nap
-        }, cb.method(:respond));
-    }
-
     function saveSleepInstant(nap as Boolean, seconds as Number) as Void {
         if (!configCheck("Sleep")) { return; }
         var cb = new SaveCallback("Sleep");
@@ -316,14 +297,6 @@ module BbFlow {
     // ------------------------------------------------------------------ //
     // Tummy time
     // ------------------------------------------------------------------ //
-
-    function saveTummyFromTimer() as Void {
-        if (!configCheck("Tummy time")) { return; }
-        var cb = new TimerSaveCallback("tummy");
-        BbApi.post("/api/tummy-times/", {
-            "timer" => runningTimer("tummy")
-        }, cb.method(:respond));
-    }
 
     function saveTummyInstant(seconds as Number) as Void {
         if (!configCheck("Tummy time")) { return; }
