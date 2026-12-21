@@ -3,7 +3,7 @@ using Toybox.Lang;
 //! Build identity + runtime constants, stamped into the splash screen so the
 //! running build can be verified at a glance.
 module Bb {
-    const VERSION = "1.0.0";
+    const VERSION = "1.0.1";
 
     //! Max timers shown in the Timers list (matches ?limit=5 in the API).
     const MaxTimerItems = 5;
