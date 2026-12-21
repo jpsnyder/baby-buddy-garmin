@@ -118,9 +118,11 @@ module BbMenus {
     }
 
     function pushTimersView() as Void {
+        // BbWaitView fetches once on its first onUpdate; calling fetchTimers
+        // here too would fire two concurrent requests and switchToView the
+        // timer list twice, causing the visible stutter/reload.
         WatchUi.pushView(new BbWaitView("Timers...", true), new BbQuietDelegate(),
             WatchUi.SLIDE_IMMEDIATE);
-        BbFlow.fetchTimers();
     }
 
     function pushLog() as Void {
