@@ -231,6 +231,13 @@ module BbMenus {
             [:an, :p10, :p15, :p20, :p25, :p30, :p40, :p50, :p60, :p80, :p100]);
     }
 
+    function pushPumpAmountForTimer(timerId) as Void {
+        switchList("Amount", new PumpAmountForTimerHandler(timerId),
+            ["No amount", "1 oz", "1.5 oz", "2 oz", "2.5 oz", "3 oz",
+             "4 oz", "5 oz", "6 oz", "8 oz", "10 oz"],
+            [:an, :p10, :p15, :p20, :p25, :p30, :p40, :p50, :p60, :p80, :p100]);
+    }
+
     function pushSleepNow() as Void {
         switchList("Sleep now", new SleepNowHandler(),
             ["Nap", "Night sleep"],
@@ -339,6 +346,8 @@ class TimerSaveChoiceHandler {
                 BbMenus.pushFeedTypeForTimer(mTimerId);
             } else if (mKind == 2) {
                 BbMenus.pushSleepKindForTimer(mTimerId);
+            } else if (mKind == 4) {
+                BbMenus.pushPumpAmountForTimer(mTimerId);
             } else {
                 BbFlow.saveTummyTimerId(mTimerId);
             }
@@ -376,7 +385,7 @@ class TimerFeedMethodHandler {
         else if (id == :bothbreasts) { method = "both breasts"; }
         else if (id == :parentfed) { method = "parent fed"; }
         else { method = "self fed"; }
-        BbMenus.pushFeedAmountForTimer(method, mTimerId, mType);
+        BbMenus.pushFeedAmountForTimer(mType, method, mTimerId);
     }
 }
 
@@ -520,6 +529,28 @@ class PumpingNowHandler {
         else if (id == :p80) { amount = 8.0; }
         else if (id == :p100) { amount = 10.0; }
         BbFlow.savePumpingNow(amount);
+    }
+}
+
+//! Amount for a timer-based pumping save -> stop & save the timer.
+class PumpAmountForTimerHandler {
+    var mTimerId;
+    function initialize(timerId) {
+        mTimerId = timerId;
+    }
+    function onSelectItem(id) as Void {
+        var amount = null;
+        if (id == :p10) { amount = 1.0; }
+        else if (id == :p15) { amount = 1.5; }
+        else if (id == :p20) { amount = 2.0; }
+        else if (id == :p25) { amount = 2.5; }
+        else if (id == :p30) { amount = 3.0; }
+        else if (id == :p40) { amount = 4.0; }
+        else if (id == :p50) { amount = 5.0; }
+        else if (id == :p60) { amount = 6.0; }
+        else if (id == :p80) { amount = 8.0; }
+        else if (id == :p100) { amount = 10.0; }
+        BbFlow.savePumpingTimerId(mTimerId, amount);
     }
 }
 

@@ -201,7 +201,7 @@ module BbFlow {
         }, cb.method(:respond));
     }
 
-    function savePumpingNow(amount as Float) as Void {
+    function savePumpingNow(amount) as Void {
         if (!configCheck("Pumping")) { return; }
         var cb = new SaveCallback("Pumping");
         BbApi.post("/api/pumping/", {
@@ -242,7 +242,7 @@ module BbFlow {
     }
 
     //! Pumping session saved from a server timer (amount in oz or null).
-    function savePumpingTimerId(timerId, amount as Float) as Void {
+    function savePumpingTimerId(timerId, amount) as Void {
         if (!configCheck("Pumping")) { return; }
         var cb = new SaveCallback("Pumping");
         BbApi.post("/api/pumping/", {
