@@ -18,7 +18,8 @@ Compatible devices: Forerunner 255 / 255 Music / 255S / 255S Music, Venu 4
 - **Activity timers** — feedings, sleep, tummy time, pumping: start/stop on
   the wrist, exact times resolved server-side; timers started here are
   visible in the Baby Buddy Android app (structured
-  `<Activity>-BBapp:<n>` names)
+  `<Activity>-BBapp:<n>` names), and timers started in the iOS companion
+  app (`Feeding`, `Sleep`, `Tummy time`, `Pumping`) are shown here too
 - **Quick logs** — diaper changes (wet/solid/both) and instant entries for
   all activity types, including amount pickers in oz
 - **History timeline** — the newest entries of every type merged into one

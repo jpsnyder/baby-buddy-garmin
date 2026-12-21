@@ -35,7 +35,11 @@ class BbMenuDelegate extends WatchUi.MenuInputDelegate {
 module BbMenus {
 
     //! Kind index from a timer name (EXACT matches only): 1=Feeding,
-    //! 2=Sleep, 3=Tummy, 4=Pumping, 0=unknown.
+    //! 2=Sleep, 3=Tummy, 4=Pumping, 0=unknown. The -BBapp:<n> names are
+    //! what this app starts; the capitalized plain names are what the iOS
+    //! companion app starts; the lowercase plain names are the legacy
+    //! Android/server-readable forms. "Sleeping" is accepted as a common
+    //! sleep-timer display name.
     function timerKindFromName(name) as Number {
         if (name == null) { return 0; }
         var n = name.toString();
@@ -43,9 +47,12 @@ module BbMenus {
         if (n.equals("Sleep-BBapp:2") || n.equals("sleep-bbapp:2")) { return 2; }
         if (n.equals("Tummy-BBapp:3") || n.equals("tummy-bbapp:3")) { return 3; }
         if (n.equals("Pumping-BBapp:4") || n.equals("pumping-bbapp:4")) { return 4; }
-        if (n.equals("feeding")) { return 1; }
-        if (n.equals("sleep")) { return 2; }
-        if (n.equals("tummy time")) { return 3; }
+        if (n.equals("Feeding") || n.equals("feeding")) { return 1; }
+        if (n.equals("Sleep") || n.equals("sleep")
+                || n.equals("Sleeping") || n.equals("sleeping")) { return 2; }
+        if (n.equals("Tummy time") || n.equals("tummy time")
+                || n.equals("Tummy Time")) { return 3; }
+        if (n.equals("Pumping") || n.equals("pumping")) { return 4; }
         return 0;
     }
 

@@ -46,7 +46,7 @@ module BbGlance {
                         var tmr = results[i] as Dictionary;
                         var idx = BbMenus.timerKindFromName(tmr.get("name"));
                         if (idx == 0) {
-                            continue;   // unmapped timers stay hidden (Android parity)
+                            continue;   // unrecognized timers stay hidden
                         }
                         labels.add(BbMenus.shortKind(idx) + " "
                             + BbMenus.elapsedSafe(tmr.get("duration")));
