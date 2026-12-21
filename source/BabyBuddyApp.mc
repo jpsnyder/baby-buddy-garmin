@@ -17,8 +17,10 @@ class BbGlanceView extends WatchUi.GlanceView {
         dc.clear();
         var w = dc.getWidth();
         var h = dc.getHeight();
-        // The system draws the launcher icon in the upper-left, so the card
-        // carries no app-name text of its own; rows use the lower area.
+        // Title at the top; the launcher icon occupies the upper-left corner,
+        // so keep the title centered/short to avoid overlap.
+        dc.drawText(w / 2, h * 0.12, Graphics.FONT_SMALL, "Baby Buddy",
+            Graphics.TEXT_JUSTIFY_CENTER);
         var rows = Application.Storage.getValue("bb_glance_rows");
         var y = h * 0.52;
         if (rows != null && rows instanceof Array && rows.size() > 0) {
@@ -30,7 +32,7 @@ class BbGlanceView extends WatchUi.GlanceView {
         } else {
             var cfg = Application.Storage.getValue("bb_glance_cfg");
             var hint = cfg == false ? "Set up in Connect" : "No running timers";
-            dc.drawText(w / 2, h * 0.55, Graphics.FONT_SMALL, hint,
+            dc.drawText(w / 2, h * 0.58, Graphics.FONT_SMALL, hint,
                 Graphics.TEXT_JUSTIFY_CENTER);
         }
         // The glance process performs NO fetch and NO property access:
