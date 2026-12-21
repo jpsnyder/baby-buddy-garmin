@@ -112,6 +112,13 @@ tools/gen_launcher_icon.py         stdlib-only icon generator
 | Rejected (400) printing `field: …` | payload mismatch — see `docs/api-notes.md`, re-run recon |
 | Works in simulator, fails on device | simulator reaches the network directly; device traffic must traverse the phone |
 
+## Support
+
+Bugs and feature requests are tracked on GitHub:
+[jpsnyder/baby-buddy-garmin/issues](https://github.com/jpsnyder/baby-buddy-garmin/issues).
+When reporting a problem, include your watch model, firmware version, and any
+error text shown on the device.
+
 ## License
 
 MIT — see [LICENSE](LICENSE.md).

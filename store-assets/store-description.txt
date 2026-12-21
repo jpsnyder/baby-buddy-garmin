@@ -1,0 +1,21 @@
+Baby Buddy for Garmin Connect IQ
+
+Log feedings, diaper changes, sleeps, tummy time, and pumping sessions to a self-hosted Baby Buddy server, straight from your wrist.
+
+Features:
+• Live glance card showing running timers with server-side elapsed time
+• Activity timers (feeding, sleep, tummy time, pumping) that start/stop on the watch and remain visible in the Baby Buddy mobile app
+• Quick logs for all activity types, including diaper changes
+• History timeline merging the newest entries from every activity type
+• Auto-return to the main menu after each action
+• Built-in connection check with plain-language error reporting
+
+Setup:
+1. Install the app and open the Connect IQ settings on your paired phone.
+2. Enter your Baby Buddy URL (https, no trailing slash), your API token, and your child ID.
+3. Use the in-app "Check Connection" item to verify everything is reachable.
+
+Self-signed HTTPS certificates are not supported on Garmin devices; use a valid certificate such as Let's Encrypt.
+
+Support & issues:
+https://github.com/jpsnyder/baby-buddy-garmin/issues
