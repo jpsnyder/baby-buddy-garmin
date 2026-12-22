@@ -111,6 +111,7 @@ tools/gen_launcher_icon.py         stdlib-only icon generator
 | HTTPS cert problem (-1001) | self-signed/expired certificate |
 | Bad API token | token wrong or rotated |
 | Rejected (400) printing `field: …` | payload mismatch — see `docs/api-notes.md`, re-run recon |
+| Rejected (400) `time/start: Date/time can not be in the future.` | watch clock ahead of the server (after reboot/update before it re-syncs time). Fixed in v1.0.3+: quick-log stamps are backdated 30 s (`BbTime.QuickLogLag`). Also sync the watch time from the Connect app |
 | Works in simulator, fails on device | simulator reaches the network directly; device traffic must traverse the phone |
 
 ## Support

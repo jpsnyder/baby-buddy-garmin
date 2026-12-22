@@ -15,6 +15,16 @@ import Toybox.Lang;
 //!   - Number.format("%02d")              -> zero-padded ints
 module BbTime {
 
+    //! Safety margin (seconds) stamped behind the watch clock on quick-log
+    //! saves. Baby Buddy rejects any timestamp in the future *of the server's
+    //! own clock* ("Date/time can not be in the future.", HTTP 400) and a
+    //! watch clock can easily run a second or more ahead (after an app
+    //! update/reboot before it re-syncs time with the phone, NTP differences,
+    //! manual time set). Backdating by a fixed margin makes client "now"
+    //! saves immune to watch-ahead skew; a <=30s shift is invisible in
+    //! practice (Baby Buddy renders times to the minute).
+    const QuickLogLag = 30;
+
     //! ISO 8601 UTC for the given epoch seconds.
     function iso(epoch as Number) as String {
         var m = new Time.Moment(epoch);
@@ -31,6 +41,12 @@ module BbTime {
     //! ISO 8601 UTC for `seconds` before now (quick-log entry starts).
     function secondsAgo(seconds as Number) as String {
         return iso(Time.now().value() - seconds);
+    }
+
+    //! "Now" as seen by the server-safe side of the check: QuickLogLag
+    //! seconds in the past. All quick-log stamps (start/end/time) use this.
+    function nowSafe() as String {
+        return secondsAgo(QuickLogLag);
     }
 
     function pad(n as Number) as String {

@@ -72,3 +72,21 @@ object (e.g. `{"type": ["This field is required."]}`).
 
 To fill in: paste the `choices` arrays (or screenshots) here after running the
 recon script, and update `source/BbMenus.mc` if anything differs.
+
+### VERIFIED 2026-12-22 (live server, v1.0.3 fix origin)
+
+- **Future-time validation is strict and server-clock-relative.** Both
+  `POST /api/feedings/` and `POST /api/changes/` accept UTC `Z` timestamps,
+  but Baby Buddy's model `clean()` (`validate_time` in `core/models.py`)
+  rejects any timestamp in the future *of the server's clock*:
+  - `{"start": ["Date/time can not be in the future."]}` (feeding, on `start`)
+  - `{"time": ["Date/time can not be in the future."]}` (diaper change)
+  Both return HTTP 400. Timer-based saves are immune (the server fills
+  `start`/`end` from the timer and `end` = server `timezone.now()`).
+- **Consequence:** every "log now" body stamped with the watch's
+  `BbTime.now()` fails whenever the watch clock runs even 1 s ahead of the
+  server (app update/reboot before the watch re-syncs time with the phone,
+  NTP jitter, manual time set). Since v1.0.3, all quick-log stamps go through
+  `BbTime.nowSafe()` — `BbTime.QuickLogLag` (30 s) behind the watch clock —
+  making client-timestamped saves immune to watch-ahead skew. Zero-duration
+  semantics unchanged (`start == end`).

@@ -167,14 +167,17 @@ module BbFlow {
     }
 
     // ------------------------------------------------------------------ //
-    //! Quick-log saves with start = end = now (zero duration, no timer).
+    //! Quick-log saves with start = end = "now" (zero duration, no timer).
+    //! Both stamps go through BbTime.nowSafe(): a fixed margin behind the
+    //! watch clock so Baby Buddy's future-time validation can never trip
+    //! when the watch runs a second or two ahead of the server.
     function saveFeedingNow(type as String, method as String, amount) as Void {
         if (!configCheck("Feeding")) { return; }
         var cb = new SaveCallback("Feeding");
         BbApi.post("/api/feedings/", {
             "child" => BbApi.childId(),
-            "start" => BbTime.now(),
-            "end" => BbTime.now(),
+            "start" => BbTime.nowSafe(),
+            "end" => BbTime.nowSafe(),
             "type" => type,
             "method" => method,
             "amount" => amount
@@ -186,8 +189,8 @@ module BbFlow {
         var cb = new SaveCallback("Sleep");
         BbApi.post("/api/sleep/", {
             "child" => BbApi.childId(),
-            "start" => BbTime.now(),
-            "end" => BbTime.now(),
+            "start" => BbTime.nowSafe(),
+            "end" => BbTime.nowSafe(),
             "nap" => nap
         }, cb.method(:respond));
     }
@@ -197,8 +200,8 @@ module BbFlow {
         var cb = new SaveCallback("Tummy time");
         BbApi.post("/api/tummy-times/", {
             "child" => BbApi.childId(),
-            "start" => BbTime.now(),
-            "end" => BbTime.now()
+            "start" => BbTime.nowSafe(),
+            "end" => BbTime.nowSafe()
         }, cb.method(:respond));
     }
 
@@ -207,8 +210,8 @@ module BbFlow {
         var cb = new SaveCallback("Pumping");
         BbApi.post("/api/pumping/", {
             "child" => BbApi.childId(),
-            "start" => BbTime.now(),
-            "end" => BbTime.now(),
+            "start" => BbTime.nowSafe(),
+            "end" => BbTime.nowSafe(),
             "amount" => amount
         }, cb.method(:respond));
     }
@@ -221,7 +224,7 @@ module BbFlow {
         var cb = new SaveCallback("Diaper");
         BbApi.post("/api/changes/", {
             "child" => BbApi.childId(),
-            "time" => BbTime.now(),
+            "time" => BbTime.nowSafe(),
             "wet" => wet,
             "solid" => solid
         }, cb.method(:respond));
@@ -271,8 +274,8 @@ module BbFlow {
         var cb = new SaveCallback("Feeding");
         BbApi.post("/api/feedings/", {
             "child" => BbApi.childId(),
-            "start" => BbTime.secondsAgo(seconds),
-            "end" => BbTime.now(),
+            "start" => BbTime.secondsAgo(seconds + BbTime.QuickLogLag),
+            "end" => BbTime.nowSafe(),
             "type" => type,
             "method" => method,
             "amount" => amount
@@ -288,8 +291,8 @@ module BbFlow {
         var cb = new SaveCallback("Sleep");
         BbApi.post("/api/sleep/", {
             "child" => BbApi.childId(),
-            "start" => BbTime.secondsAgo(seconds),
-            "end" => BbTime.now(),
+            "start" => BbTime.secondsAgo(seconds + BbTime.QuickLogLag),
+            "end" => BbTime.nowSafe(),
             "nap" => nap
         }, cb.method(:respond));
     }
@@ -303,8 +306,8 @@ module BbFlow {
         var cb = new SaveCallback("Tummy time");
         BbApi.post("/api/tummy-times/", {
             "child" => BbApi.childId(),
-            "start" => BbTime.secondsAgo(seconds),
-            "end" => BbTime.now()
+            "start" => BbTime.secondsAgo(seconds + BbTime.QuickLogLag),
+            "end" => BbTime.nowSafe()
         }, cb.method(:respond));
     }
 }

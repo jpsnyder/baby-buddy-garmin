@@ -24,7 +24,7 @@ module BbApi {
 
     //! True when both base_url and api_token are configured.
     function configOk() as Boolean {
-        return prop("base_url").length() > 0 && prop("api_token").length() > 0;
+        return baseUrl().length() > 0 && apiToken().length() > 0;
     }
 
     //! Configured child id (default 1).
@@ -38,6 +38,11 @@ module BbApi {
         return prop("base_url");
     }
 
+    //! API token
+    function apiToken() as String {
+        return prop("api_token");
+    }
+
     //! POST JSON to <base_url>/endpoint.
     //! cb is a Method(responseCode as Number, data as Object) reference.
     function post(endpoint as String, body as Dictionary, cb as Method) as Void {
@@ -49,7 +54,7 @@ module BbApi {
             {
                 :method => Communications.HTTP_REQUEST_METHOD_POST,
                 :headers => {
-                    "Authorization" => "Token " + prop("api_token"),
+                    "Authorization" => "Token " + apiToken(),
                     "Content-Type" => Communications.REQUEST_CONTENT_TYPE_JSON
                 },
                 :responseType => Communications.HTTP_RESPONSE_CONTENT_TYPE_JSON
@@ -68,7 +73,7 @@ module BbApi {
             {
                 :method => Communications.HTTP_REQUEST_METHOD_GET,
                 :headers => {
-                    "Authorization" => "Token " + prop("api_token")
+                    "Authorization" => "Token " + apiToken()
                 },
                 :responseType => Communications.HTTP_RESPONSE_CONTENT_TYPE_JSON
             },
@@ -89,7 +94,7 @@ module BbApi {
             {
                 :method => Communications.HTTP_REQUEST_METHOD_DELETE,
                 :headers => {
-                    "Authorization" => "Token " + prop("api_token")
+                    "Authorization" => "Token " + apiToken()
                 }
             },
             cb
