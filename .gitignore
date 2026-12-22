@@ -26,4 +26,6 @@ devkey/
 # Local operational state
 STATE.local.md
 # Playwright working artifacts
-.playwright-mcp/
+/.playwright-mcp/
+# Playwright session snapshot dumps (browser recordings in the repo root)
+/*.yml
