@@ -9,7 +9,7 @@ mobile apps.
 **Install:** [Baby Buddy in the Garmin Connect IQ Store](https://apps.garmin.com/en-US/apps/5d1902e3-f634-4a21-9be8-92afcb9562e1)
 
 Compatible devices: Forerunner 255 / 255 Music / 255S / 255S Music, Venu 4
-(41 mm and 45 mm), D2 Air.
+(41 mm and 45 mm), Venu 2S, D2 Air.
 
 ## Features
 
@@ -48,7 +48,8 @@ reverse proxy with a valid chain.
 ## Building from source
 
 1. Install the [Connect IQ SDK](https://developer.garmin.com/connect-iq/sdk/)
-   plus your device product (add `venu441mm`/`venu445mm` for Venu 4).
+   plus your device product (add `venu441mm`/`venu445mm` for Venu 4,
+   `venu2s` for Venu 2S).
 2. Generate a developer key (VS Code → Command Palette → Monkey C: Generate
    Developer Key → save as `devkey/developer_key.pem`).
 3. Build and run in the simulator:

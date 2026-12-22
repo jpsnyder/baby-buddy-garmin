@@ -5,7 +5,7 @@
         palette to update the application attributes.
     -->
     <iq:application id="ee58502c-33af-489c-af5e-370e2f475aff" type="watch-app" name="@Strings.AppName"
-                    entry="BabyBuddyApp" launcherIcon="@Drawables.LauncherIcon" minApiLevel="3.1.0" version="1.0.3">
+                    entry="BabyBuddyApp" launcherIcon="@Drawables.LauncherIcon" minApiLevel="3.1.0" version="1.0.4">
         <!--
             Use "Monkey C: Edit Products" from the Visual Studio Code command
             palette to add or remove any product. Primary target: Forerunner 255.
@@ -17,6 +17,7 @@
             <iq:product id="fr255sm"/>
             <iq:product id="venu441mm"/>
             <iq:product id="venu445mm"/>
+            <iq:product id="venu2s"/>
         </iq:products>
         <!--
             Use "Monkey C: Edit Permissions" from the Visual Studio Code command

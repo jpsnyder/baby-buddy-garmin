@@ -9,3 +9,5 @@ fr255s.resourcePath  = resources;resources-icons-fr255
 fr255sm.resourcePath = resources;resources-icons-fr255
 venu441mm.resourcePath = resources;resources-icons-venu41
 venu445mm.resourcePath = resources;resources-icons-venu45
+# Venu 2S requires a 61x61 launcher icon == the base icon; no override dir
+venu2s.resourcePath   = resources
